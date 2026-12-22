@@ -4,19 +4,26 @@
         <meta charset="UTF-8">
         <title>Audio Visualizer</title>
         <link rel="stylesheet" href="style.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
     </head>
     <body>
-        <div class="header">
-            <span class="title">AUDIO VISUALIZER</span>
-            <span class="description">advent day 8</span>
-        </div>
-        <div class="controls">
-            <input type="file" id="file" accept="audio/*">
-            <audio id="audio" controls></audio>
+        <div class="app">
+            <div class="header">
+                <span class="title">AUDIO VISUALIZER</span>
+                <span class="description">advent day 8</span>
+            </div>
+            
+            <canvas id="canvas" width="800" height="300"></canvas>
+
+            <div class="controls">
+                <input type="file" id="file" accept="audio/*">
+                <audio id="audio" controls></audio>
+            </div>
         </div>
         
-        <canvas id="canvas" width="800" height="300"></canvas>
-
         <script>
             const file = document.getElementById("file");
             const audio = document.getElementById("audio");
@@ -58,19 +65,52 @@
 
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                const barWidth = canvas.width / data.length;
-
-                for (let i = 0; i < data.length; i++) {
-                    const height = data[i];
-
-                    ctx.fillRect(
-                        i * barWidth,
-                        canvas.height - height,
-                        barWidth - 1,
-                        height
-                    );
+                ctx.strokeStyle = "rbga(124, 247, 255, 0.08)";
+                ctx.lineWidth = 1;
+                for (let x = 0; x <= canvas.width; x += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y <= canvas.height; y += 30) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
                 }
 
+                const barWidth = canvas.width / data.length;
+
+                const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+                gradient.addColorStop(0,"#00f5ff");
+                gradient.addColorStop(0.5, "#ff3bd4");
+                gradient.addColorStop(1, "#c8ff3d");
+                // ctx.save();
+                // ctx.shadowBlur = 12;
+                // ctx.shadowColor = "#ff3bd4";
+                
+                for (let i = 0; i < data.length; i++) {
+                    const height = data[i];
+                    const x = i * barWidth;
+                    const y = canvas.height - height;
+                    const w = barWidth - 1;
+
+                    // ctx.fillRect(
+                    //     i * barWidth,
+                    //     canvas.height - height,
+                    //     barWidth - 1,
+                    //     height
+                    // );
+                    ctx.fillRect(x, y, w, height);
+
+                    if (height > 2) {
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(x, y-3, w, 2);
+                    }
+                }
+
+                ctx.restore();
                 requestAnimationFrame(draw);
             }
         </script>
