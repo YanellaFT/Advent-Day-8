@@ -3,10 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <title>Audio Visualizer</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <input type="file" id="file" accept="audio/*">
-        <audio id="audio" controls></audio>
+        <div class="header">
+            <span class="title">AUDIO VISUALIZER</span>
+            <span class="description">advent day 8</span>
+        </div>
+        <div class="controls">
+            <input type="file" id="file" accept="audio/*">
+            <audio id="audio" controls></audio>
+        </div>
+        
         <canvas id="canvas" width="800" height="300"></canvas>
 
         <script>

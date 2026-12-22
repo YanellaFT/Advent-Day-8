@@ -1,0 +1,83 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    margin: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    gap: 16px;
+
+    font-family: "Courier New";
+    color: #ebf7ff;
+
+    background:
+        linear-gradient(180deg, #070514 0%, #12092b 55%, #06040f 100%);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+}
+
+.title {
+    font-size: xx-large;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+    
+}
+
+.description {
+    font-size: smaller;
+    font-weight: bold;
+
+    border-radius: 12px;
+    padding: 7px 10px;
+
+    color: #090617;
+    background: linear-gradient(90deg, #7cf7ff, #ff5ce6);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+input[type="file"] {
+    color: #b8f7ff
+}
+input[type="file"]::file-selector-button {
+    cursor: pointer;
+
+    border-radius: 6px;
+    border: none;
+
+    color: #ffffff;
+    background: #7a128c;
+
+    padding: 7px 14px;
+    margin: 100px;
+
+    transition: transform 0.3s;
+}
+input[type="file"]::file-selector-button:hover {
+    transform: scale(1.1);
+}
+
