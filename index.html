@@ -27,12 +27,21 @@
                 <button type="button" class="demoBtn" id="demoBtn">Play Demo</button>
 
                 <input type="file" id="file" accept="audio/*">
+
+                <label class="glow-control">
+                    glow color:
+                    <input type="color" id="glowColor" value="#c8ff3d">
+                    glow amount:
+                    <input type="range" id="glowSlider" min="0" max="40" value="12">
+                </label>
                 <audio id="audio" controls></audio>
             </div>
         </div>
         
         <script>
             const demoBtn = document.getElementById("demoBtn");
+            const glowColor = document.getElementById("glowColor");
+            const glowSlider = document.getElementById("glowSlider");
             const file = document.getElementById("file");
             const audio = document.getElementById("audio");
             const canvas = document.getElementById("canvas");
@@ -74,11 +83,34 @@
                 audioCtx.resume();
             };
 
+            function drawGrid() {
+                ctx.fillStyle = "rgba(6, 4, 16, 0.18)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.strokeStyle = "rgba(124, 247, 255, 0.08)";
+                ctx.lineWidth = 1;
+                for (let x = 0; x <= canvas.width; x += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y <= canvas.height; y += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
+                }
+            }
+            
+            drawGrid();
+
             function draw() {
                 analyzer.getByteFrequencyData(data);
 
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
+                ctx.fillStyle = "rgba(6, 4, 16, 0.18)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
                 ctx.strokeStyle = "rgba(124, 247, 255, 0.08)";
                 ctx.lineWidth = 1;
                 for (let x = 0; x <= canvas.width; x += 40) {
@@ -102,8 +134,8 @@
                 gradient.addColorStop(1, "#c8ff3d");
                 ctx.save();
 
-                ctx.shadowBlur = 12;
-                ctx.shadowColor = "#ff3bd4";
+                ctx.shadowBlur = Number(glowSlider.value);
+                ctx.shadowColor = glowColor.value;
                 
                 for (let i = 0; i < data.length; i++) {
                     const height = data[i];
