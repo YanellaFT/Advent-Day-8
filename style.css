@@ -102,6 +102,25 @@ body {
     border: 2px solid rgba(124, 247, 255, 0.4);
 }
 
+.demoBtn {
+    font-family: "Audiowide";
+    cursor: url('./assets/pointer.png') 4 0, pointer;
+
+    border-radius: 6px;
+    border: 1px solid #ff70eb;
+
+    color: #ffffff;
+    background: #7a128c;
+
+    padding: 8px 16px;
+    margin-right: 20px;
+
+    transition: transform 0.3s;
+}
+.demoBtn:hover {
+    transform: scale(1.05);
+}
+
 input[type="file"] {
     font-family: 'Courier New', Courier, monospace;
     flex:1;

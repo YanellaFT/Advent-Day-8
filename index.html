@@ -24,12 +24,15 @@
             <canvas id="canvas" width="800" height="300"></canvas>
 
             <div class="controls">
+                <button type="button" class="demoBtn" id="demoBtn">Play Demo</button>
+
                 <input type="file" id="file" accept="audio/*">
                 <audio id="audio" controls></audio>
             </div>
         </div>
         
         <script>
+            const demoBtn = document.getElementById("demoBtn");
             const file = document.getElementById("file");
             const audio = document.getElementById("audio");
             const canvas = document.getElementById("canvas");
@@ -39,6 +42,11 @@
                 if (!file.files.length) return;
 
                 audio.src = URL.createObjectURL(file.files[0]);
+            };
+
+            demoBtn.onclick = () => {
+                audio.src = "./assets/demo.wav";
+                audio.play();
             };
 
             let audioCtx;
