@@ -49,6 +49,20 @@ body {
     margin-bottom: 4px;
 }
 
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.img {
+    width: 100px;
+    height: 100px;
+
+    filter: drop-shadow(0 0 10px rgba(124, 247, 255, 0.75));
+}
+
 .title {
     font-family: "Audiowide";
     font-size: xx-large; 
