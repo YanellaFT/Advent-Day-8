@@ -51,6 +51,7 @@
                     analyzer.connect(audioCtx.destination);
 
                     analyzer.fftSize = 128;
+                    analyzer.smoothingTimeConstant = 0.75;
 
                     data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -65,7 +66,7 @@
 
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                ctx.strokeStyle = "rbga(124, 247, 255, 0.08)";
+                ctx.strokeStyle = "rgba(124, 247, 255, 0.08)";
                 ctx.lineWidth = 1;
                 for (let x = 0; x <= canvas.width; x += 40) {
                     ctx.beginPath();
@@ -73,7 +74,7 @@
                     ctx.lineTo(x, canvas.height);
                     ctx.stroke();
                 }
-                for (let y = 0; y <= canvas.height; y += 30) {
+                for (let y = 0; y <= canvas.height; y += 40) {
                     ctx.beginPath();
                     ctx.moveTo(0, y);
                     ctx.lineTo(canvas.width, y);
@@ -86,9 +87,10 @@
                 gradient.addColorStop(0,"#00f5ff");
                 gradient.addColorStop(0.5, "#ff3bd4");
                 gradient.addColorStop(1, "#c8ff3d");
-                // ctx.save();
-                // ctx.shadowBlur = 12;
-                // ctx.shadowColor = "#ff3bd4";
+                ctx.save();
+
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = "#ff3bd4";
                 
                 for (let i = 0; i < data.length; i++) {
                     const height = data[i];
@@ -102,6 +104,7 @@
                     //     barWidth - 1,
                     //     height
                     // );
+                    ctx.fillStyle = gradient;
                     ctx.fillRect(x, y, w, height);
 
                     if (height > 2) {
