@@ -10,6 +10,8 @@ with the only right theme, neon ofc
 Play the demo song or upload your own song of choice. (.wav, .mp3 are the ones that worked for me)
 Change the glow color and amount. 
 
+There are two demos!!! the second demo (27sec) is better...
+
 
 Play [here!](https://yanellaft.github.io/Advent-Day-8/) (https://yanellaft.github.io/Advent-Day-8/)
 

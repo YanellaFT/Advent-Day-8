@@ -53,8 +53,14 @@
                 audio.src = URL.createObjectURL(file.files[0]);
             };
 
+            const demos = [
+                "./assets/demo.wav",
+                "./assets/demo2.wav"
+            ]
+
             demoBtn.onclick = () => {
-                audio.src = "./assets/demo.wav";
+                const randomIndex = Math.floor(Math.random() * demos.length);
+                audio.src = demos[randomIndex];
                 audio.play();
             };
 
